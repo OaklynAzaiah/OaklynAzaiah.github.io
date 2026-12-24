@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>阿翔的个人空间 · A Xiang's Space</title>
+<meta name="description" content="阿翔的个人空间：114个知识点的知识树、小故事、健身计划与顶级奢华酒店云旅游。">
+<style>
+:root{--bg:#10131c;--bg2:#171c2b;--card:#1b2133;--line:rgba(201,169,97,.28);--gold:#c9a961;--gold2:#e8c874;
+--text:#f2ecdd;--muted:#b8b2a2;--dim:#8b93a7;--serif:"Songti SC","STSong","SimSun",serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(1200px 600px at 50% -10%,#232c47 0%,var(--bg) 55%);color:var(--text);
+font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;min-height:100vh}
+a{color:#a9c6e8}
+.wrap{max-width:960px;margin:0 auto;padding:28px 18px 110px}
+header.hero{text-align:center;padding:44px 10px 30px}
+.hero .kicker{letter-spacing:.45em;color:var(--gold);font-size:12px;text-transform:uppercase}
+.hero h1{font-family:var(--serif);font-size:42px;letter-spacing:.14em;margin:14px 0 8px;color:var(--gold2);font-weight:600}
+.hero p{color:var(--muted);font-size:15px}
+.rule{width:72px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:22px auto 0}
+.grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:26px}
+@media(min-width:700px){.grid{grid-template-columns:1fr 1fr}}
+.bigcard{position:relative;border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;
+min-height:210px;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;text-align:left;width:100%;
+color:var(--text);font:inherit;transition:transform .25s,border-color .25s}
+.bigcard:hover{transform:translateY(-3px);border-color:var(--gold)}
+.bigcard .art{position:absolute;inset:0;opacity:.95}
+.bigcard .inner{position:relative;z-index:1}
+.bigcard .tag{font-size:12px;letter-spacing:.3em;color:var(--gold2)}
+.bigcard h2{font-family:var(--serif);font-size:27px;letter-spacing:.08em;margin:6px 0 4px}
+.bigcard p{color:#ddd6c4;font-size:14px}
+.bigcard .go{margin-top:10px;color:var(--gold2);font-size:13px;letter-spacing:.2em}
+.view{display:none}
+.view.on{display:block;animation:fade .3s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.vhead{padding:26px 2px 6px}
+.vhead .tag{font-size:12px;letter-spacing:.35em;color:var(--gold)}
+.vhead h2{font-family:var(--serif);font-size:32px;letter-spacing:.1em;color:var(--gold2);margin:6px 0}
+.vhead p{color:var(--muted);font-size:14px}
+.back{background:none;border:1px solid var(--line);color:var(--gold2);border-radius:999px;padding:6px 16px;
+font-size:13px;cursor:pointer;margin-top:8px}
+.search{width:100%;padding:13px 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);
+color:var(--text);font-size:15px;margin:18px 0 6px;outline:none}
+.search:focus{border-color:var(--gold)}
+.trunk{border:1px solid var(--line);border-radius:14px;margin:14px 0;background:rgba(255,255,255,.025);overflow:hidden}
+.trunk>button{width:100%;background:none;border:0;color:var(--text);font:inherit;text-align:left;padding:16px 18px;
+cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.trunk>button b{font-family:var(--serif);font-size:19px;letter-spacing:.06em;color:var(--gold2)}
+.trunk>button span{color:var(--dim);font-size:13px;white-space:nowrap}
+.nodes{display:none;padding:2px 14px 14px}
+.trunk.open .nodes{display:block}
+.node{border-top:1px dashed rgba(201,169,97,.18);padding:10px 6px;cursor:pointer}
+.node .nm{font-size:15px}
+.node .nm i{color:var(--dim);font-style:normal;font-size:12px;margin-right:8px}
+.node .badge{float:right;font-size:11px;color:#10131c;background:var(--gold);border-radius:999px;padding:1px 9px}
+.node .def{display:none;color:var(--muted);font-size:14px;padding:6px 2px 2px}
+.node.open .def{display:block}
+.node.hide,.trunk.hide{display:none}
+.story{border:1px solid var(--line);border-radius:16px;padding:20px;margin:16px 0;background:rgba(255,255,255,.025)}
+.story h3{font-family:var(--serif);font-size:23px;color:var(--gold2);letter-spacing:.06em}
+.story .meta{color:var(--dim);font-size:13px;margin:4px 0 8px}
+.story .sum{color:var(--muted);font-size:14px}
+.story .full{display:none;margin-top:14px;border-top:1px solid var(--line);padding-top:14px}
+.story.open .full{display:block}
+.story .full p{margin:10px 0;font-size:15.5px}
+.story .full h2,.story .full h3,.story .full h4{font-family:var(--serif);color:var(--gold2);margin:18px 0 6px}
+.toggle{margin-top:12px;background:none;border:1px solid var(--gold);color:var(--gold2);border-radius:999px;
+padding:7px 18px;font-size:13px;cursor:pointer}
+.pending{color:var(--dim);font-size:13.5px;line-height:2}
+.pending b{color:var(--muted)}
+.doc h2,.doc h3,.doc h4{font-family:var(--serif);color:var(--gold2);margin:26px 0 10px;letter-spacing:.05em}
+.doc h2{font-size:23px}.doc h3{font-size:19px}
+.doc p{margin:9px 0;font-size:15px;color:#e6dfcd}
+.doc ul{margin:8px 0 8px 20px;font-size:15px;color:#e6dfcd}
+.doc blockquote{border-left:3px solid var(--gold);padding:4px 14px;color:var(--muted);margin:12px 0}
+.tblwrap{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:560px}
+th{background:rgba(201,169,97,.14);color:var(--gold2);text-align:left;padding:10px 12px;white-space:nowrap}
+td{padding:9px 12px;border-top:1px solid rgba(255,255,255,.06);vertical-align:top;color:#e6dfcd}
+nav.dock{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:9;
+display:flex;gap:2px;background:rgba(20,24,38,.88);backdrop-filter:blur(12px);border:1px solid var(--line);
+border-radius:999px;padding:6px}
+nav.dock button{background:none;border:0;color:var(--muted);font:inherit;font-size:12.5px;padding:8px 13px;
+border-radius:999px;cursor:pointer;white-space:nowrap}
+nav.dock button.on{background:var(--gold);color:#141824;font-weight:600}
+footer{text-align:center;color:var(--dim);font-size:12.5px;margin-top:44px;letter-spacing:.15em}
+.note{color:var(--dim);font-size:13px;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section class="view" id="view-home">
+  <header class="hero">
+    <div class="kicker">A Xiang's Space</div>
+    <h1>阿翔的个人空间</h1>
+    <p>知识树 · 小故事 · 健身计划 · 奢华酒店云旅游</p>
+    <div class="rule"></div>
+  </header>
+  <div class="grid">
+    <button class="bigcard" onclick="go('tree')">
+      <svg class="art" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d2b1f"/><stop offset="1" stop-color="#0e1a24"/></linearGradient></defs><rect width="400" height="220" fill="url(#g1)"/><g stroke="#c9a961" stroke-width="1.4" fill="none" opacity=".8"><path d="M200 215 V120 M200 150 C160 130 120 120 70 118 M200 140 C240 118 290 108 340 106 M200 120 C180 92 150 74 110 62 M200 120 C224 90 258 70 300 56 M200 105 V38"/></g><g fill="#e8c874"><circle cx="70" cy="118" r="4"/><circle cx="340" cy="106" r="4"/><circle cx="110" cy="62" r="4"/><circle cx="300" cy="56" r="4"/><circle cx="200" cy="34" r="5"/><circle cx="150" cy="92" r="3"/><circle cx="262" cy="84" r="3"/></g></svg>
+      <span class="inner"><span class="tag">KNOWLEDGE TREE</span><h2>知识树</h2>
+      <p>114 个知识点，6 根树干。点进来展开思维导图，搜索任意模型。</p><span class="go">进入导图 →</span></span>
+    </button>
+    <button class="bigcard" onclick="go('stories')">
+      <svg class="art" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b2118"/><stop offset="1" stop-color="#191423"/></linearGradient></defs><rect width="400" height="220" fill="url(#g2)"/><g fill="none" stroke="#c9a961" stroke-width="1.4" opacity=".85"><path d="M200 60 C170 44 130 42 92 52 V168 C130 158 170 160 200 176 C230 160 270 158 308 168 V52 C270 42 230 44 200 60 Z M200 60 V176"/></g><g stroke="#8b93a7" stroke-width="1" opacity=".6"><path d="M112 78 C140 70 168 72 186 80 M112 100 C140 92 168 94 186 102 M214 80 C232 72 260 70 288 78 M214 102 C232 94 260 92 288 100"/></g><circle cx="200" cy="36" r="3.5" fill="#e8c874"/></svg>
+      <span class="inner"><span class="tag">STORIES</span><h2>小故事</h2>
+      <p>把知识点写成寓言：故事讲完，道理才揭示。已写 4 篇，持续更新。</p><span class="go">读故事 →</span></span>
+    </button>
+    <button class="bigcard" onclick="go('fitness')">
+      <svg class="art" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14202e"/><stop offset="1" stop-color="#101a1c"/></linearGradient></defs><rect width="400" height="220" fill="url(#g3)"/><g stroke="#c9a961" stroke-width="5" stroke-linecap="round"><path d="M130 110 H270"/></g><g fill="#e8c874"><rect x="104" y="72" width="16" height="76" rx="5"/><rect x="126" y="84" width="12" height="52" rx="5" opacity=".75"/><rect x="280" y="72" width="16" height="76" rx="5"/><rect x="262" y="84" width="12" height="52" rx="5" opacity=".75"/></g><path d="M40 178 C110 162 180 190 250 174 C310 161 350 176 385 168" stroke="#5f7f9e" stroke-width="2" fill="none" opacity=".8"/></svg>
+      <span class="inner"><span class="tag">FITNESS</span><h2>健身计划</h2>
+      <p>一只 10 千克哑铃，每周两次力量 + 游泳。A/B 两课、渐进规则全在这。</p><span class="go">看计划 →</span></span>
+    </button>
+    <button class="bigcard" onclick="go('hotels')">
+      <svg class="art" viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2340"/><stop offset=".62" stop-color="#3a2f3d"/><stop offset="1" stop-color="#141824"/></linearGradient></defs><rect width="400" height="220" fill="url(#g4)"/><circle cx="318" cy="52" r="17" fill="#e8c874" opacity=".9"/><g fill="#0d1019"><rect x="52" y="104" width="52" height="86"/><rect x="118" y="78" width="62" height="112"/><rect x="196" y="118" width="46" height="72"/><rect x="256" y="92" width="58" height="98"/></g><g fill="#e8c874"><rect x="64" y="118" width="7" height="9"/><rect x="84" y="118" width="7" height="9"/><rect x="64" y="140" width="7" height="9"/><rect x="132" y="94" width="7" height="9"/><rect x="152" y="94" width="7" height="9"/><rect x="132" y="118" width="7" height="9"/><rect x="152" y="142" width="7" height="9"/><rect x="208" y="132" width="7" height="9"/><rect x="270" y="108" width="7" height="9"/><rect x="290" y="108" width="7" height="9"/><rect x="270" y="132" width="7" height="9"/></g><rect y="188" width="400" height="32" fill="#0a0d15"/><path d="M0 196 H400" stroke="#c9a961" stroke-width="1" opacity=".5"/></svg>
+      <span class="inner"><span class="tag">LUXURY HOTELS</span><h2>奢华酒店云旅游</h2>
+      <p>全世界顶级酒店精选 12 家 + 值得关注的奢华旅行公众号清单。</p><span class="go">云旅游 →</span></span>
+    </button>
+  </div>
+  <footer>AXIANG · EST. 2026</footer>
+</section>
+
+<section class="view" id="view-tree">
+  <div class="vhead"><div class="tag">KNOWLEDGE TREE</div><h2>知识树 · 114 个知识点</h2>
+  <p>6 根树干 + 框架与偏误清单。点树干展开，点知识点看说明；带金色标记的已有小故事。</p>
+  <button class="back" onclick="go('home')">← 返回空间</button></div>
+  <input class="search" id="treeSearch" type="search" placeholder="搜索知识点，如：复利 / 熵 / 激励…">
+  <div id="treeBox"></div>
+</section>
+
+<section class="view" id="view-stories">
+  <div class="vhead"><div class="tag">STORIES</div><h2>小故事</h2>
+  <p>每个知识点一个寓言：先讲故事，快结束才揭示概念，再拆隐喻对应。已完成 4 篇。</p>
+  <button class="back" onclick="go('home')">← 返回空间</button></div>
+  <div id="storyBox"></div>
+  <h3 style="font-family:var(--serif);color:var(--gold2);margin:30px 0 8px">待创作的知识点</h3>
+  <div class="pending" id="pendingBox"></div>
+</section>
+
+<section class="view" id="view-fitness">
+  <div class="vhead"><div class="tag">FITNESS</div><h2>健身计划</h2>
+  <p>一只 10 千克哑铃 + 游泳，每周两次力量、每次 1 小时内。</p>
+  <button class="back" onclick="go('home')">← 返回空间</button></div>
+  <div class="doc"><blockquote>一只 10 千克哑铃 + 一把稳固的椅子 + 一面墙，就是全部器械。</blockquote>
+<blockquote>力量训练每周 2 次、每次 1 小时内；游泳每周 2–3 次。质量优先，渐进超负荷，在边际收益递减处停手。</blockquote>
+<h3>一、一周安排（建议值，可平移）</h3>
+<div class="tblwrap"><table><thead><tr><th>星期</th><th>安排</th><th>说明</th></tr></thead><tbody>
+<tr><td>周一</td><td>休息 / 轻松游泳</td><td>与周二力量日错开</td></tr>
+<tr><td>周二</td><td><strong>力量 A 课</strong>（约 53 分钟）</td><td>建议 19:40 开始，20:40 前结束</td></tr>
+<tr><td>周三</td><td>轻松游泳 / 休息</td><td>游泳只做轻松游，不冲强度</td></tr>
+<tr><td>周四</td><td>休息</td><td>保证两次力量间隔约 72 小时</td></tr>
+<tr><td>周五</td><td><strong>力量 B 课</strong>（约 50 分钟）</td><td>与 A 课同一时段</td></tr>
+<tr><td>周六</td><td>游泳（可选，第 3 次）</td><td>状态好再加，不硬凑</td></tr>
+<tr><td>周日</td><td>休息</td><td></td></tr>
+</tbody></table></div>
+<p>调整规则：</p>
+<ul><li>游泳若正好落在周二或周五，整周力量平移到周一与周四同一时间。</li><li>漏练只顺延，不在同一天补两课；两次力量间隔不足 48 小时不练第二次。</li><li>状态差（睡得差、游泳同日、晚餐过饱）：做降级版——每对动作只做 2 轮、强度留余地（RIR 3），约 35–40 分钟，保强度砍组数。</li></ul>
+<h3>二、通用规则</h3>
+<ul><li><strong>节奏 3-1-1</strong>：下放 3 秒、底部停 1 秒、发力 1 秒。动作变形就结束该组，不凑次数。</li><li><strong>配对进行</strong>：表中 1A 与 1B、2A 与 2B 等为一对，交替做，中间只换边/换动作不长休；一轮结束后休息 90 秒，孤立动作（弯举、侧平举等）轮后休息 60 秒。</li><li><strong>RIR 定强度</strong>：RIR = 这组做完「还能再做几次」。例如 RIR 2，就是做到只剩 2 次的力气就停。主动作以每组 6–12 次为主区间，孤立小肌群动作次数区间更高（见下表）。</li><li><strong>一只哑铃调难度</strong>：太轻就单侧做、加停顿、放慢下放、加大活动幅度；太重就双手持铃、抬高手位、借力或换轻物（水瓶、书）。负荷不匹配不是意志问题，不硬甩。</li></ul>
+<h3>三、A 课（全身 · 偏腿与推）</h3>
+<p>热身 6 分钟后按表进行，收尾 3 分钟慢呼吸 + 全身拉伸。</p>
+<div class="tblwrap"><table><thead><tr><th>配对</th><th>动作</th><th>组数 × 次数</th><th>要领（一句话）</th><th>10kg 难度调整</th></tr></thead><tbody>
+<tr><td>1A</td><td>保加利亚分腿蹲（后脚搭椅、抱哑铃）</td><td>3 轮/侧 × 6–12/侧，RIR 2–3</td><td>躯干微前倾，膝盖朝脚尖方向</td><td>站不稳扶墙；膝不适改普通分腿蹲；太轻加底部停顿</td></tr>
+<tr><td>1B</td><td>俯卧撑（慢下放、底部停 1 秒）</td><td>3 组 × 6–15，RIR 2</td><td>身体一条线，不塌腰不撅臀</td><td>超过 15 次加背包负重或脚抬高；少于 6 次手撑椅面</td></tr>
+<tr><td>2A</td><td>单臂划船（另一手膝撑椅）</td><td>3 轮/侧 × 8–15/侧，RIR 2</td><td>肘往髋部拉，顶部停 1 秒</td><td>腰酸改胸贴椅背支撑；太轻顶部停 2 秒</td></tr>
+<tr><td>2B</td><td>单臂地板卧推</td><td>2 轮/侧 × 8–15/侧，RIR 2</td><td>上臂轻触地再推起</td><td>太轻加 2 秒停顿；太重改双手持铃推</td></tr>
+<tr><td>3A</td><td>单腿罗马尼亚硬拉（持铃、扶墙）</td><td>2 轮/侧 × 8–12/侧，RIR 3</td><td>髋向后折，背保持平直</td><td>平衡差就脚尖点地辅助；太轻放慢下放至 4 秒</td></tr>
+<tr><td>3B</td><td>单臂推举</td><td>2 轮/侧 × 6–12/侧，RIR 2</td><td>臀腹收紧，不塌腰借力</td><td>太重改借力推举，或双手高脚杯推</td></tr>
+<tr><td>4A</td><td>单臂弯举</td><td>2 轮/侧 × 10–18/侧，RIR 1–2</td><td>肘固定在体侧，不甩动</td><td>太重改双手托铃弯举；太轻慢下放</td></tr>
+<tr><td>4B</td><td>单臂侧平举（微屈肘）</td><td>2 轮/侧 × 12–20/侧，RIR 1–2</td><td>抬到肩高即可，不耸肩</td><td>10kg 做不到 10 次就换水瓶或书，不硬甩</td></tr>
+</tbody></table></div>
+<h3>四、B 课（全身 · 偏臀与拉）</h3>
+<p>热身同 A 课 6 分钟，收尾 3 分钟。</p>
+<div class="tblwrap"><table><thead><tr><th>配对</th><th>动作</th><th>组数 × 次数</th><th>要领（一句话）</th><th>10kg 难度调整</th></tr></thead><tbody>
+<tr><td>1A</td><td>高脚杯深蹲（抱哑铃）</td><td>3 组 × 10–20，RIR 2</td><td>底部停 2 秒再站起</td><td>超过 20 次改分腿蹲 2 轮/侧（说明 10kg 对腿已偏轻）</td></tr>
+<tr><td>1B</td><td>单臂划船（肘贴身、顶部停 2 秒）</td><td>3 轮/侧 × 8–15/侧，RIR 2</td><td>与 A 课换角度，背部本周第二次刺激</td><td>太轻延长顶部停顿；腰酸改支撑版</td></tr>
+<tr><td>2A</td><td>臀推（肩靠椅、哑铃放髋部）</td><td>3 组 × 10–18，RIR 2</td><td>顶部夹臀停 2 秒</td><td>椅子不稳改臀桥；太轻改单腿版</td></tr>
+<tr><td>2B</td><td>窄距俯卧撑</td><td>3 组 × 6–15，RIR 2</td><td>手在胸下、肘贴身，主攻肱三头与胸</td><td>太难改手撑椅面；太易脚抬高</td></tr>
+<tr><td>3A</td><td>单腿提踵（持铃、扶墙）</td><td>2 轮/侧 × 10–18/侧，RIR 1–2</td><td>顶部停 2 秒、底部拉伸 2 秒</td><td>太轻单侧慢速做满幅度</td></tr>
+<tr><td>3B</td><td>双手颈后臂屈伸</td><td>2 组 × 8–15，RIR 2</td><td>肘朝前不外开</td><td>肩不适改窄距俯卧撑加一组</td></tr>
+<tr><td>4A</td><td>单臂侧平举</td><td>2 轮/侧 × 12–20/侧，RIR 1–2</td><td>同 A 课，抬到肩高即可</td><td>负荷不匹配就换轻物</td></tr>
+<tr><td>4B</td><td>死虫式</td><td>2 组 × 6/侧</td><td>腰贴地，对侧手脚慢伸，呼气收腹</td><td>腰离地就缩小伸展幅度</td></tr>
+</tbody></table></div>
+<p>周组数账本（有效组，单侧按每侧计）：胸约 8 组、背 6 组/侧、腿与臀约 8 组量级、肩 6 组/侧；手臂、小腿、核心为维持量。第一周是校准周，不硬凑组数。</p>
+<h3>五、渐进规则</h3>
+<p><strong>RIR 校准（第一周）</strong></p>
+<ul><li>每个动作第一组做到 RIR 3（还能做 3 次）就停，记下次数，这就是你的基线。</li><li>次数超过区间上限：下一组升难度（加停顿、慢离心、改单侧、加背包）。</li><li>次数低于区间下限：下一组降难度（抬高手位、双手持铃、借力、换轻物）。</li></ul>
+<p><strong>双重渐进（之后每周）</strong></p>
+<ul><li>先加次数：在次数区间内，每次争取比上次多做 1 次（动作不变形为前提）。</li><li>后加难度：某动作连续两次超过次数上限，升一阶难度——单侧 → 底部停顿 → 慢离心 → 大活动幅度 → 增负荷。</li><li>加组数：第 2 周起，若酸痛 48 小时内消退且睡眠未变差，A、B 课第 1 配对各加 1 轮；否则原样重复。</li><li>孤立动作（弯举、侧平举、提踵）第 3 周起可做到 RIR 1；主动作保持 RIR 2 上下。</li><li>第 4 周减载：每对只做 2 轮、RIR 3；周五用第 1 周同动作同 RIR 复测次数——同重量、同 RIR 下次数增加，或难度阶梯上升，才算渐进成立。</li></ul>
+<p><strong>何时加重</strong></p>
+<ul><li>一只 10kg 哑铃有天花板：腿和背大概率先碰到。判据——某动作能做 20 次以上、做完仍 RIR 大于 3，且单侧/停顿/慢离心都用尽，说明负荷不足。</li><li>这时最小投入是添一副可调哑铃或更重负荷，而不是继续堆组数。负荷不够时不声称已完全符合渐进超负荷。</li></ul>
+<p><strong>记录（每次 2 分钟）</strong></p>
+<p>日期、每个动作的组数次数、RIR、实际总时长、酸痛/睡眠自评。4 周后对账：完成率、单次时长是否 ≤60 分钟、同动作次数变化。连续两周无进步且恢复变差，说明容量或强度定错，要调。</p>
+<h3>六、热身与拉伸</h3>
+<ul><li><strong>热身 6 分钟</strong>：原地快走 1 分钟、徒手深蹲 8 次、靠墙俯卧撑 8 次、臀桥 8 次、肩关节绕环与扩胸各 30 秒，循环至 6 分钟。</li><li><strong>收尾 3 分钟</strong>：慢呼吸 + 全身拉伸，重点照顾当课练到的肌群，每个部位 20–30 秒（建议值），不弹震、不追求疼痛感。</li></ul>
+<h3>七、饮食与作息（通用建议）</h3>
+<ul><li><strong>蛋白质</strong>：每天 1.6–2.2 克/千克体重（公式值，按自身体重算），分散到三餐。</li><li><strong>训练日晚餐</strong>：建议 18:00–18:30 吃七分饱，19:40 训练；练后补一份蛋白质 + 少量碳水，21:00 前吃完。晚餐吃得晚或很饱，当天改做降级版，不硬撑。</li><li><strong>作息</strong>：22:00 左右睡、07:00 起，训练安排在睡前留足缓冲，不熬夜补练。</li><li><strong>游泳日</strong>：游泳是已有负荷，与力量日错开；同日相撞时游泳只做轻松游，或力量降级。</li></ul>
+<h3>八、安全提醒</h3>
+<ul><li>动作变形就结束该组；宁可少做，不凑次数。</li><li>出现锐痛、头晕、胸痛、发热：立即停练。发热/感冒期间不练，恢复后顺延，不补双倍。</li><li>肌肉酸痛 48–72 小时内消退属正常；超过 72 小时还明显酸痛，下次降量。</li><li>某个关节持续疼痛或疼痛评分持续上升：停对应动作，考虑就医或康复评估，不要带痛硬练。</li><li>椅子务必稳固、不滑动；哑铃握持牢靠，地板卧推、颈后臂屈伸时注意哑铃路径，下方不要有人或宠物。</li><li>本页为通用训练安排，不构成医疗建议；身体有特殊情况时先咨询医生再开始。</li></ul></div>
+</section>
+
+<section class="view" id="view-hotels">
+  <div class="vhead"><div class="tag">LUXURY HOTELS</div><h2>奢华酒店云旅游</h2>
+  <p>先云游世界顶级酒店，再收藏值得关注的公众号。酒店榜单口径：The World's 50 Best Hotels 2025；公众号精确微信号无法公开核实，微信里搜名称关注即可。</p>
+  <button class="back" onclick="go('home')">← 返回空间</button></div>
+  <div class="doc"><h2>顶级奢华酒店云旅游 · 调研素材</h2>
+<blockquote>调研日期：2026-12-24。方法：Parallel MCP 搜索（默认路线，未限流，未用浏览器兜底）。</blockquote>
+<blockquote>用途：阿翔个人空间网页「顶级奢华酒店云旅游」模块卡片数据，可直接引用。</blockquote>
+<blockquote>价格：一律未写（未查到带时点的可靠价格，避免误导）。</blockquote>
+<h3>一、公众号 / 奢华旅行媒体清单（9 个）</h3>
+<div class="tblwrap"><table><thead><tr><th>名称</th><th>定位 / 内容特色</th><th>为什么值得关注</th><th>核实程度</th><th>来源</th></tr></thead><tbody>
+<tr><td>赞那度旅行人生（ZANADU 赞那度）</td><td>中国高端精品线上旅行社；精选酒店、精品别墅、私人定制、海外自由行；有纸质杂志《赞那度旅行人生》和微信公众号</td><td>2014–2017 连续四年胡润「TOP12 大中华区最受欢迎出境游奢华旅行社」，2016–2017《悦游》读者之选最受欢迎高端奢华旅行社；内容偏「品位选品」，适合云旅游找灵感</td><td>官网自述有微信公众号；知乎 2016 年清单亦收录（每天多篇、高端酒店介绍）</td><td><a href="https://zanadu.com.cn/site/aboutUs.html" target="_blank" rel="noopener">来源</a> ；<a href="https://zhuanlan.zhihu.com/p/22504834" target="_blank" rel="noopener">来源</a></td></tr>
+<tr><td>璞缇客精品酒店（PUTIKE 璞缇客）</td><td>专注全球精品酒店与旅行体验资讯+预订的新媒体平台；自有「璞缇客精品酒店榜」和酒店指南图书</td><td>自称中国首家精品酒店移动新媒体，粉丝 500 万+、会员平均客单价 1.9 万元+（官网口径）；榜单含马尔代夫白马庄园等顶级度假酒店，选品眼光可作云旅游清单来源</td><td>官网与美通社报道核实品牌与榜单；公众号为其全媒体矩阵之一（官网口径）</td><td><a href="https://www.putike.cn/company.html" target="_blank" rel="noopener">来源</a> ；<a href="https://www.prnasia.com/story/444275-1.shtml" target="_blank" rel="noopener">来源</a> ；<a href="https://www.gtdaily.net/archives/19122" target="_blank" rel="noopener">来源</a></td></tr>
+<tr><td>SLH 全球奢华精品酒店（Small Luxury Hotels of the World）</td><td>全球小型奢华独立酒店联盟（90+ 国家、650+ 家，官网口径）；中文站有「微信精选」栏目，推主题式酒店合集（如雪山、园林、赏秋）</td><td>主题合集式推送非常适合云旅游：一次看一组同风格顶级小酒店；中文站直接链到其微信文章</td><td>中文官网「微信精选」页含多篇 mp.weixin.qq.com 文章链接，公众号内容存在已核实；确切公众号 ID 未核实</td><td><a href="https://www.slhhotels.cn/brand-story/weChat" target="_blank" rel="noopener">来源</a> ；<a href="https://www.slhhotels.cn/brand-story/about-us" target="_blank" rel="noopener">来源</a></td></tr>
+<tr><td>立鼎世酒店集团（The Leading Hotels of the World）</td><td>全球独立奢华酒店联盟，450+ 成员酒店、80+ 国家（官网口径），1928 年创立；宫殿、城堡、野奢帐篷、海岛等</td><td>独立奢华酒店的「风向标」级联盟，《悦游》称其为酒店控风向标；官网明示可关注其公众号绑定会员</td><td>官网页面明示「您可关注立鼎世公众号」；确切公众号 ID 未核实</td><td><a href="https://www.lhw.cn/about-us" target="_blank" rel="noopener">来源</a> ；<a href="https://www.cntraveler.com.cn/travel/stay/news_1412372ddd62cd85.html" target="_blank" rel="noopener">来源</a></td></tr>
+<tr><td>悦游 Condé Nast Traveler</td><td>康泰纳仕旗下高端旅游生活杂志中文版；「读者之选」「金榜」「热榜」为行业权威名单；中文站有「甄选酒店」栏目</td><td>榜单权威性强，酒店内容经编辑部筛选考察；适合当云旅游的「标准答案」来源</td><td>杂志与中文站核实；微信公众号确切名称/ID 未核实，微信内搜「悦游」认准官方认证</td><td><a href="https://www.cntraveler.com.cn/about.html" target="_blank" rel="noopener">来源</a> ；<a href="https://www.cntraveler.com.cn/hotel" target="_blank" rel="noopener">来源</a></td></tr>
+<tr><td>Voyage 新旅行</td><td>为精英阶层定制的高端旅行杂志；奢华旅行报告、全球采访组深度报道</td><td>定位纯高端、第一时间奢华旅行报告，适合看顶级目的地与酒店专题</td><td>官网自述核实定位；微信公众号确切名称/ID 未核实</td><td><a href="https://www.xinlvxing.com.cn/about.shtml" target="_blank" rel="noopener">来源</a></td></tr>
+<tr><td>周末酒店</td><td>酒店度假特卖平台，「酒店即度假」生活方式；80+ 选品师实地访店、300 条甄选标准（平台口径），公众号/视频号/小红书多渠道分发</td><td>偏国内及周边高端度假酒店的实地探店与套餐，云旅游之外真要订房时实用；亲子度假内容多</td><td>环球旅讯企业库列其有微信公众号；品牌定位有公开介绍</td><td><a href="https://hub.traveldaily.cn/company/142307" target="_blank" rel="noopener">来源</a> ；<a href="https://www.wxnum.cn/zhoumojiudian-wx-1.html" target="_blank" rel="noopener">来源</a></td></tr>
+<tr><td>罗莱夏朵（Relais &amp; Châteaux）</td><td>1954 年创于法国的独立酒店+餐厅协会，全球 580 家、65 国（官网口径），主打「生活艺术」</td><td>家族经营的庄园、古堡、美食酒店集大成者，欧洲云旅游的宝库；餐厅与酒店同等出名</td><td>中文官网核实协会规模；微信公众号确切名称/ID 未核实</td><td><a href="https://www.relaischateaux.cn/aboutrelaischateaux" target="_blank" rel="noopener">来源</a></td></tr>
+<tr><td>酒店内参 / 树莓精选</td><td>酒店行业热点、明星酒店跟踪、奢华酒店测评类账号</td><td>行业视角看顶级酒店动态与测评，和旅行者视角互补</td><td>仅 2016 年知乎清单收录，当前是否仍活跃未核实，关注前先看最近更新日期</td><td><a href="https://zhuanlan.zhihu.com/p/22504834" target="_blank" rel="noopener">来源</a></td></tr>
+</tbody></table></div>
+<p>说明：微信公众号的精确 ID（微信号）多数无法从公开网页核实，上表只给可核实的名称与来源；网页上呈现时建议写「微信搜名称关注」，不要写编造的微信号。</p>
+<h3>二、顶级奢华酒店云旅游卡片（12 家）</h3>
+<blockquote>榜单口径：The World&#x27;s 50 Best Hotels 2025（2025 年 10 月公布）。「适合季节/人群」为经验性建议，非来源原文，网页呈现时可作参考文案。</blockquote>
+<div class="tblwrap"><table><thead><tr><th>酒店</th><th>所在地</th><th>一句话亮点</th><th>标志性体验</th><th>适合季节 / 人群</th><th>来源</th></tr></thead><tbody>
+<tr><td>香港瑰丽酒店 Rosewood Hong Kong</td><td>中国香港尖沙咀维多利亚港畔</td><td>2025 世界 50 最佳酒店第 1 名，亚洲最佳</td><td>维港全景客房、天际泳池、行政廊瑞阁、大宅式入口与花园</td><td>全年；纪念日、城市奢华度假</td><td><a href="https://prnewswire.com/news-releases/rosewood-hong-kong-is-named-no1-in-the-list-of-the-worlds-50-best-hotels-2025-302600466.html" target="_blank" rel="noopener">来源</a> ；<a href="https://www.rosewoodhotels.com/tc/hong-kong" target="_blank" rel="noopener">来源</a></td></tr>
+<tr><td>曼谷湄南河四季酒店 Four Seasons Bangkok at Chao Phraya River</td><td>泰国曼谷湄南河畔</td><td>2025 世界 50 最佳酒店第 2 名</td><td>河畔庭院式布局、艺术收藏、河景泳池与水疗</td><td>11–2 月凉季；情侣、美食与艺术爱好者</td><td><a href="https://press.fourseasons.com/bangkok/hotel-news/2025/worlds-best-hotels" target="_blank" rel="noopener">来源</a></td></tr>
+<tr><td>曼谷文华东方酒店 Mandarin Oriental, Bangkok</td><td>泰国曼谷湄南河畔</td><td>150 多年历史的传奇酒店，2025 世界 50 最佳第 7 名</td><td>湄南河渡船往返、作家翼、传奇泰式服务</td><td>11–2 月凉季；经典奢华体验、庆典旅行</td><td><a href="https://www.the50.com/stories/News/the-worlds-50-best-hotels-2025-the-list.html" target="_blank" rel="noopener">来源</a></td></tr>
+<tr><td>马尔代夫白马庄园 Cheval Blanc Randheli</td><td>马尔代夫诺努环礁（水上飞机抵达）</td><td>LVMH 旗下白马庄园的海岛旗舰，极致私密</td><td>独立水疗岛（娇兰护理）、马代唯一冲浪模拟器、私人管家定制行程</td><td>11–4 月旱季；蜜月、顶级海岛度假</td><td><a href="https://www.chevalblanc.com/en/maison/randheli/rooms-and-suites" target="_blank" rel="noopener">来源</a> ；<a href="https://www.trip.com/toplist/tripbest/annual/2025/global-best-luxury-hotels-100001427943" target="_blank" rel="noopener">来源</a></td></tr>
+<tr><td>索尼娃富士 Soneva Fushi</td><td>马尔代夫芭环礁</td><td>「赤脚奢华」鼻祖，丛林与水上别墅并存</td><td>带滑梯直入海的水上别墅、可开合屋顶观星、丛林树屋餐饮</td><td>11–4 月旱季；亲子家庭、自然派奢华</td><td><a href="https://soneva.com/resorts/soneva-fushi" target="_blank" rel="noopener">来源</a> ；<a href="https://www.forbestravelguide.com/hotels/maldives-maldives/soneva-fushi" target="_blank" rel="noopener">来源</a></td></tr>
+<tr><td>东京安缦 Aman Tokyo</td><td>日本东京大手町塔顶层</td><td>安缦首家城市酒店，俯瞰皇居外苑</td><td>高空水疗与日式针灸、僧人带领的坐禅、图书馆与茶室</td><td>春秋（樱花/红叶）；都市静修、商务休闲</td><td><a href="https://aman.com/hotels/aman-tokyo/experiences" target="_blank" rel="noopener">来源</a> ；<a href="https://www.forbestravelguide.com/hotels/tokyo-japan/aman-tokyo" target="_blank" rel="noopener">来源</a></td></tr>
+<tr><td>帕萨拉夸 Passalacqua</td><td>意大利科莫湖畔</td><td>2025 世界 50 最佳第 4 名、欧洲最佳、最佳精品酒店</td><td>18 世纪别墅与花园、湖畔泳池、意式庄园生活</td><td>5–10 月；蜜月、欧洲湖区慢旅行</td><td><a href="https://mma.prnewswire.com/media/2806202/TW50BH2025_results_A4_1_50.pdf" target="_blank" rel="noopener">来源</a></td></tr>
+<tr><td>新加坡莱佛士 Raffles Singapore</td><td>新加坡市中心</td><td>2025 世界 50 最佳第 5 名，殖民地风格地标</td><td>白色回廊庭院、传奇管家服务、城市绿洲泳池</td><td>全年（避开最闷热时段更舒适）；经典地标打卡、城市度假</td><td><a href="https://prnewswire.com/news-releases/rosewood-hong-kong-is-named-no1-in-the-list-of-the-worlds-50-best-hotels-2025-302600466.html" target="_blank" rel="noopener">来源</a></td></tr>
+<tr><td>尼希松巴 Nihi Sumba</td><td>印度尼西亚松巴岛（巴厘岛转机）</td><td>野奢冲浪天堂，世界级浪点 Occy&#x27;s Left 门前</td><td>骑马海滩漫步、冲浪、瀑布与稻田野奢水疗</td><td>4–10 月旱季（冲浪季）；冒险型奢华、冲浪爱好者</td><td><a href="https://www.nihi.com/" target="_blank" rel="noopener">来源</a> ；<a href="https://vogue.sg/best-hotels-asia" target="_blank" rel="noopener">来源</a></td></tr>
+<tr><td>苏梅岛四季酒店 Four Seasons Resort Koh Samui</td><td>泰国苏梅岛西北山坡</td><td>椰林山坡上的别墅群，私密泳池别墅</td><td>泰式元素水疗（地水火风）、秘密花园按摩、泰拳课程</td><td>12–4 月；家庭、情侣海岛度假</td><td><a href="https://press.fourseasons.com/kohsamui/hotel-facts" target="_blank" rel="noopener">来源</a></td></tr>
+<tr><td>巴黎白马庄园 Cheval Blanc Paris</td><td>法国巴黎塞纳河畔</td><td>LVMH 白马庄园的巴黎旗舰，Art Deco 建筑改造</td><td>塞纳河景套房、Dior 水疗、屋顶餐厅看巴黎天际线</td><td>4–6 月、9–10 月；时尚与艺术之旅</td><td><a href="https://www.the50.com/hotels/best-in-the-world/previous-list/2025" target="_blank" rel="noopener">来源</a></td></tr>
+<tr><td>迪拜皇家亚特兰蒂斯 Atlantis The Royal</td><td>阿联酋迪拜棕榈岛</td><td>2025 世界 50 最佳第 6 名、最佳海滩酒店</td><td>阶梯式空中泳池、名人主厨餐厅群、棕榈岛全景</td><td>11–3 月凉爽季；家庭奢华度假、庆典</td><td><a href="https://prnewswire.com/news-releases/rosewood-hong-kong-is-named-no1-in-the-list-of-the-worlds-50-best-hotels-2025-302600466.html" target="_blank" rel="noopener">来源</a></td></tr>
+</tbody></table></div></div>
+  <p class="note">资料整理于 2026-12-24；酒店「适合季节/人群」为经验建议，价格未列（无带时点的可靠来源）。</p>
+</section>
+
+</div>
+<nav class="dock" id="dock">
+  <button data-v="home" onclick="go('home')">空间</button>
+  <button data-v="tree" onclick="go('tree')">知识树</button>
+  <button data-v="stories" onclick="go('stories')">小故事</button>
+  <button data-v="fitness" onclick="go('fitness')">健身</button>
+  <button data-v="hotels" onclick="go('hotels')">云旅游</button>
+</nav>
+<script>
+const DATA = {"knowledge": {"total": 114, "trunks": [{"name": "T1 第一性原理", "models": [{"id": "№001", "name": "第一性原理", "one_liner": "拆到不能再拆，再重新搭"}, {"id": "№006", "name": "参照系", "one_liner": "先问对方站在哪，再争论谁对"}, {"id": "№007", "name": "速度与速率", "one_liner": "速率只管快慢，速度还管方向"}, {"id": "№069", "name": "第二层思维", "one_liner": "每个决策都有下游，多问一句然后呢"}, {"id": "№083", "name": "反过来想", "one_liner": "别想怎么成功，先想怎么必败"}, {"id": "№084", "name": "奥卡姆剃刀", "one_liner": "如无必要，勿增实体"}, {"id": "№085", "name": "汉隆剃刀", "one_liner": "能用愚蠢解释的，别归因于恶意"}, {"id": "№086", "name": "能力圈", "one_liner": "圈多大不重要，边界在哪才重要"}, {"id": "№089", "name": "地图不是疆域", "one_liner": "地图有用，正因为它省略了疆域"}, {"id": "№090", "name": "OODA循环", "one_liner": "速度不是跑得快，是循环转得快"}, {"id": "№101", "name": "逆向归纳", "one_liner": "想赢当下，先看终点"}]}, {"name": "T2 能量与熵", "models": [{"id": "№002", "name": "惯性", "one_liner": "静者恒静，动者恒动"}, {"id": "№003", "name": "熵", "one_liner": "无序是默认，秩序要持续付费"}, {"id": "№004", "name": "临界质量", "one_liner": "差一个中子，是熄灭还是燎原"}, {"id": "№005", "name": "活化能", "one_liner": "先付过路费，好事才会发生"}, {"id": "№008", "name": "杠杆", "one_liner": "找对支点，一分力换十分结果"}, {"id": "№009", "name": "共振", "one_liner": "频率对上，小力也能撼动大楼"}, {"id": "№010", "name": "半衰期", "one_liner": "量出减半的时间，就知道还剩多少"}, {"id": "№011", "name": "守恒律", "one_liner": "对称决定什么守恒，得失在别处兑现"}, {"id": "№012", "name": "相变", "one_liner": "量变攒到阈值，状态突然翻转"}, {"id": "№013", "name": "摩擦力", "one_liner": "看不见的阻力，决定一切行动的成本"}, {"id": "№019", "name": "内稳态", "one_liner": "把内环境锁进窄区间，才有行动自由"}, {"id": "№026", "name": "克莱伯定律", "one_liner": "体重涨 25 万倍，耗能只涨 1 万倍"}, {"id": "№027", "name": "适应", "one_liner": "每次适应都是一组权衡"}, {"id": "№028", "name": "细胞凋亡", "one_liner": "主动死去的细胞，换来整体的活"}, {"id": "№073", "name": "冗余", "one_liner": "留一点松弛，系统才扛得住意外"}, {"id": "№074", "name": "韧性", "one_liner": "扛得住打击，还能恢复原状"}, {"id": "№079", "name": "级联失效", "one_liner": "一个部件倒下，整个系统陪葬"}]}, {"name": "T3 激励与复利", "models": [{"id": "№018", "name": "共生", "one_liner": "代价落在谁头上，关系就叫什么"}, {"id": "№022", "name": "高成本信号", "one_liner": "代价越贵，信号越可信"}, {"id": "№023", "name": "合作的进化", "one_liner": "一次性博弈出背叛，重复博弈出合作"}, {"id": "№029", "name": "机会成本", "one_liner": "成本不是你付的钱，是你放弃的路"}, {"id": "№030", "name": "比较优势", "one_liner": "处处不如人，也能靠分工双赢"}, {"id": "№031", "name": "供需", "one_liner": "价格是信号灯，扭曲在别处付账"}, {"id": "№032", "name": "边际递减", "one_liner": "第二碗饭，永远不如第一碗香"}, {"id": "№033", "name": "复利", "one_liner": "前期无聊，后期吓人的指数曲线"}, {"id": "№034", "name": "激励", "one_liner": "给我看激励，我给你看结果"}, {"id": "№036", "name": "二八法则", "one_liner": "少数原因决定多数结果"}, {"id": "№037", "name": "规模效应", "one_liner": "摊薄固定成本，也摊出官僚病"}, {"id": "№038", "name": "外部性", "one_liner": "收益自己拿，代价别人付"}, {"id": "№039", "name": "创造性破坏", "one_liner": "利润是靶心，新组合是子弹"}, {"id": "№040", "name": "分工", "one_liner": "拆得越细，做得越快，直到市场装不下"}, {"id": "№041", "name": "套利", "one_liner": "同物不同价，价差就是利润"}, {"id": "№042", "name": "护城河", "one_liner": "什么样的利润别人抢不走"}, {"id": "№044", "name": "委托代理", "one_liner": "花别人的钱，办自己的事"}, {"id": "№045", "name": "网络效应", "one_liner": "用户越多越值钱，多到赢家通吃"}, {"id": "№055", "name": "互惠", "one_liner": "白给的东西，标价在人情里"}, {"id": "№057", "name": "稀缺心理", "one_liner": "越少越想要，快失去时最想要"}, {"id": "№061", "name": "享乐适应", "one_liner": "跑得再快，幸福还在原地"}, {"id": "№064", "name": "需求层次", "one_liner": "先吃饱，再谈自我实现"}, {"id": "№106", "name": "机制设计", "one_liner": "不是教人诚实，是让说真话最划算"}]}, {"name": "T4 反馈与涌现", "models": [{"id": "№015", "name": "红皇后效应", "one_liner": "拼命奔跑，只为留在原地"}, {"id": "№016", "name": "进化军备竞赛", "one_liner": "你跑得更快，只因对手也在跑"}, {"id": "№017", "name": "生态位", "one_liner": "不争最强，只占没人能抢的那一格"}, {"id": "№020", "name": "关键种", "one_liner": "数量不多，抽掉它系统就塌"}, {"id": "№021", "name": "营养级联", "one_liner": "捕食者在，世界才是绿的"}, {"id": "№024", "name": "蜂群决策", "one_liner": "没有领导，也能选出最好的家"}, {"id": "№025", "name": "入侵物种", "one_liner": "没有天敌，扩张就没有刹车"}, {"id": "№067", "name": "反馈回路", "one_liner": "增强回路滚雪球，调节回路找稳定"}, {"id": "№068", "name": "涌现", "one_liner": "单个无知，群体聪明"}, {"id": "№070", "name": "存量与流量", "one_liner": "看水位，别只盯水龙头"}, {"id": "№071", "name": "增长极限", "one_liner": "增长撞上约束时，踩油门只会撞得更狠"}, {"id": "№072", "name": "约束理论", "one_liner": "整条链的速度，等于最慢的那一环"}, {"id": "№075", "name": "路径依赖", "one_liner": "历史的小事件，锁死大格局"}, {"id": "№076", "name": "蝴蝶效应", "one_liner": "微小差异，被时间放大成不同命运"}, {"id": "№077", "name": "自组织", "one_liner": "别下指令，去设计规则"}, {"id": "№078", "name": "古德哈特定律", "one_liner": "指标一旦成为目标，就不再是好指标"}, {"id": "№080", "name": "杠杆点", "one_liner": "改参数不如改规则，改规则不如改目标"}, {"id": "№081", "name": "复杂适应系统", "one_liner": "主体会学习，系统就不再是机器"}, {"id": "№082", "name": "S曲线", "one_liner": "在第一曲线到顶前，启动第二曲线"}, {"id": "№093", "name": "飞轮效应", "one_liner": "没有奇迹，只有一圈一圈地推"}]}, {"name": "T5 概率与期望", "models": [{"id": "№014", "name": "自然选择", "one_liner": "变异随机，选择不随机"}, {"id": "№035", "name": "纳什均衡", "one_liner": "谁先变招谁吃亏，但结果未必最好"}, {"id": "№052", "name": "均值回归", "one_liner": "极端之后是平均，别把回归当效果"}, {"id": "№060", "name": "达克效应", "one_liner": "看不见自己的不行，正是不行的一部分"}, {"id": "№087", "name": "期望值思维", "one_liner": "别问会不会赢，问平均能赢多少"}, {"id": "№088", "name": "贝叶斯更新", "one_liner": "新证据按比例修正旧信念"}, {"id": "№098", "name": "黑天鹅", "one_liner": "极不可能，影响巨大，事后必被解释"}, {"id": "№103", "name": "胆小鬼博弈", "one_liner": "谁先眨眼谁输，都不眨眼更惨"}, {"id": "№105", "name": "柠檬市场", "one_liner": "买家怕被坑，好东西先走了"}, {"id": "№107", "name": "混合策略", "one_liner": "被人看穿，比选错更糟"}, {"id": "№108", "name": "囚徒困境", "one_liner": "人人聪明，结果集体吃亏"}, {"id": "№109", "name": "谢林点", "one_liner": "没法商量，也能想到同一个地方"}, {"id": "№110", "name": "猎鹿博弈", "one_liner": "大家都想赢，只差一个敢先上"}, {"id": "№111", "name": "公地悲剧", "one_liner": "人人多占一点，大家一起吃光"}, {"id": "№112", "name": "最后通牒博弈", "one_liner": "白拿的钱，人们也会不要"}, {"id": "№113", "name": "赢家诅咒", "one_liner": "拍到手的那一刻，你多半已经亏了"}]}, {"name": "T6 生存与反脆弱", "models": [{"id": "№043", "name": "安全边际", "one_liner": "为无知和运气，留出缓冲"}, {"id": "№062", "name": "心流", "one_liner": "难度调到刚好够不着，人才会忘我"}, {"id": "№091", "name": "蓝海战略", "one_liner": "不抢存量，去造没有对手的新市场"}, {"id": "№092", "name": "颠覆式创新", "one_liner": "从低端起步，爬升后反噬主流"}, {"id": "№094", "name": "战略即取舍", "one_liner": "战略的本质是决定不做什么"}, {"id": "№095", "name": "选择权", "one_liner": "损失封顶，收益敞开，小钱买大可能"}, {"id": "№096", "name": "杠铃策略", "one_liner": "九成极稳，一成极险，不碰中间"}, {"id": "№097", "name": "反脆弱", "one_liner": "比坚韧更进一步：从波动中受益"}, {"id": "№099", "name": "风险共担", "one_liner": "自己下注的人，话才可信"}, {"id": "№100", "name": "事前验尸", "one_liner": "开工前，先给项目写一份验尸报告"}, {"id": "№102", "name": "谈判底线", "one_liner": "你有多少退路，就有多少话语权"}, {"id": "№104", "name": "可信承诺", "one_liner": "堵死自己的退路，才有人信你"}]}, {"name": "框架", "models": [{"id": "№046", "name": "六顶思考帽", "one_liner": "一次只戴一顶帽，全员朝同一个方向想"}, {"id": "№063", "name": "条件反射", "one_liner": "铃声一响，身体先于头脑反应"}, {"id": "№114", "name": "零和与正和", "one_liner": "蛋糕能做大，就别只盯着切"}]}, {"name": "偏误总表（别踩清单）", "models": [{"id": "№047", "name": "损失厌恶", "one_liner": "亏1元的痛，约是赚1元乐的两倍"}, {"id": "№048", "name": "锚定效应", "one_liner": "先出现的数字，拖着判断走"}, {"id": "№049", "name": "确认偏误", "one_liner": "先有结论，再找证据，越找越信"}, {"id": "№050", "name": "易得性偏差", "one_liner": "越容易想起的事，越被你高估"}, {"id": "№051", "name": "幸存者偏差", "one_liner": "弹孔该补在没有弹孔的地方"}, {"id": "№053", "name": "社会认同", "one_liner": "拿不准时，看别人怎么做"}, {"id": "№054", "name": "权威服从", "one_liner": "白大褂一穿，判断就下线"}, {"id": "№056", "name": "承诺一致性", "one_liner": "小承诺会自己长大"}, {"id": "№058", "name": "团体迷思", "one_liner": "会议室越和谐，决定越危险"}, {"id": "№059", "name": "认知失调", "one_liner": "行为不认错，信念来兜底"}, {"id": "№065", "name": "基本归因错误", "one_liner": "看别人怪人格，看自己怪处境"}, {"id": "№066", "name": "规划谬误", "one_liner": "低估是常态，历史分布是解药"}]}]}, "stories": [{"model_id": "№001", "model_name": "第一性原理", "title": "拆船的人", "date": "2026-12-14", "summary": "临河城的船匠世代照祖船造船，河道与材料变了，旧船却越来越贵、越来越容易翻。学徒林澈从航行记录出发，追问高船头与窄船身的由来，发现它们源于早已消失的雾灯、破冰与水门约束。故事借此讲清第一性原理：先检查答案成立的前提，前提变了就回到浮力、重心等基本事实重新推导。", "html": "<p>临河城的人世代造船，却没有人真正见过第一条船。<\/p>\n<p>船匠行会的大厅里供着一艘祖船的模型：船身狭长，高高的船头向上翘起，像一只昂首的鹤；龙骨用整根橡木，船舷厚得能抵挡箭矢。每一代船匠出师前，都要照着它造一条小船。谁造得最像，谁的手艺就最受尊敬。<\/p>\n<p>后来，河道变宽了，橡木也越来越少。祖船式的货船装满粮食时行动迟缓，空船返航时又常常被侧风掀翻。行会为此争论了整整一个冬天。<\/p>\n<p>大船匠说：“船太轻，所以不稳。应当再加压舱石。”<\/p>\n<p>另一位说：“下游的云港城造的是长船，跑得比我们快。我们应该学他们，把船身再拉长三成。”<\/p>\n<p>还有人说：“祖船的船头还不够高。船头越高，越能镇住风浪。”<\/p>\n<p>每一种办法都有先例，每一种办法也都越来越贵。加了压舱石，船吃水更深，需要更多船夫；船身拉长，需要更完整的橡木；船头加高，空船返航时反而更容易被风吹偏。<\/p>\n<p>行会里有个年轻学徒，叫林澈。她不负责造船，只负责整理几十年来的航行记录。她把每一次翻船的时间、载重、风向和水位抄在墙上，渐渐发现一件怪事：船很少在满载时翻，也很少在正对风浪时翻。它们最常翻倒的时刻，是卸完粮食、空船返航、侧风吹来的时候。<\/p>\n<p>她去问大船匠：“为什么船头要这么高？”<\/p>\n<p>大船匠说：“祖船就是这样。”<\/p>\n<p>“祖船为什么这样？”<\/p>\n<p>老人想了很久，说：“听说从前河面多雾，高船头上要挂灯；冬天还要靠它撞开薄冰。”<\/p>\n<p>林澈又问：“为什么船身必须这么窄？”<\/p>\n<p>“从前城里有三丈宽的水门，船太宽过不去。”<\/p>\n<p>“水门不是八十年前就拆了吗？”<\/p>\n<p>大船匠皱起眉：“拆是拆了，可船的规矩不能拆。”<\/p>\n<p>那天夜里，林澈没有去看祖船的模型。她在仓库的墙上写下三个问题：<\/p>\n<p>我们究竟要运什么？<\/p>\n<p>水允许我们做什么？<\/p>\n<p>风又会对我们做什么？<\/p>\n<p>她先算粮食的重量。船要浮起来，船体排开的水，重量必须等于船和货物加在一起的重量。这是水定下的规矩，不因行会的规矩而改变。<\/p>\n<p>她又想，船为什么会翻？风吹在高船头和船舷上，像一只手在高处推船；船身太窄，水提供的扶正力量又集中在中间。推力离水面越远，船越容易倾斜。若把浮力分到左右两边，船倾斜时，一侧沉得更深，另一侧抬得更高，水就会更有力地把船推回来。<\/p>\n<p>至于速度，她发现船在水里前进时，既要推开水，也要拖着船体表面的一层水走。船越重、吃水越深，阻力越大。压舱石确实能让船稳一些，却也让船为“稳定”付出了速度和人力的代价。<\/p>\n<p>于是，她没有造一条更像祖船的船。<\/p>\n<p>她造了两个细长的船体，用横梁连在一起，中间铺上低矮的木台。没有高船头，没有整根橡木龙骨，也没有厚重的船舷。粮食平铺在低处，船夫坐在靠近水面的地方。整条船看起来不像鹤，倒像两根木头托着一张桌子。<\/p>\n<p>行会的人来看时，有人笑出了声：“这也叫船？”<\/p>\n<p>林澈说：“它若能把粮食运过去，又能平安回来，它就是船。它若不能，造得再像祖船，也只是一件摆在水上的家具。”<\/p>\n<p>第一次试航并不顺利。粮食堆得不均，左边的船体沉得更深，横梁发出令人不安的吱呀声。船没有翻，却在河心打转。林澈没有辩解，只把这次失败也记进账册：两个船体虽然提供了稳定，连接它们的横梁却必须承受扭转；货物分布不均时，浮力分布也会随之改变。<\/p>\n<p>她加固了横梁，规定粮食必须左右对称装载，又把帆降得更低。第二次试航时，满载的船并不比祖船快多少，但只用了三分之一的橡木。返航时侧风吹来，船身倾斜了一下，又自己回正。船夫们第一次不必趴在船底压舱，也能平安靠岸。<\/p>\n<p>大船匠站在码头上看了很久，问她：“你是从哪座城学来的这种船？”<\/p>\n<p>“没有哪座城。”<\/p>\n<p>“那你凭什么这样造？”<\/p>\n<p>林澈指了指河水。<\/p>\n<p>“我先把船拆开。祖船的形状拆掉，行会的规矩拆掉，别人的船也拆掉。拆到最后，只剩下几件不能再拆的事：重量必须由浮力承担，倾斜必须有力量扶正，风会推高处，水会拖住船体。然后，我再从这些事出发，把船重新拼回来。”<\/p>\n<p>大船匠沉默片刻，说：“原来你不是不尊重祖船。你是发现，祖船只是祖先对他们那个时代的问题所作的回答。问题变了，答案却被我们供了起来。”<\/p>\n<p>林澈点头：“经验不是没有用。只是经验里混着两样东西：一部分是永远成立的规律，另一部分是早已消失的条件。不把它们分开，我们就会把旧条件也一起供奉。”<\/p>\n<p>后来，行会大厅里仍然供着祖船的模型，只是模型下面多了一行小字：<\/p>\n<p><strong>不要先问别人怎样做。先问：这件事究竟由什么决定？<\/strong><\/p>\n<p>而这种把问题拆到最基本的事实与规律，再由此重新推导答案的方法，就是<strong>第一性原理<\/strong>。<\/p>\n<hr>\n<h3>概念解释<\/h3>\n<p>第一性原理，指的是不从现成答案、行业惯例或类比出发，而是把问题分解到最基本的事实、规律和约束，再从这些不可再轻易拆解的出发点，重新构建解决方案。<\/p>\n<p>它通常包含四个步骤：<\/p>\n<ul><li><strong>先定义真正的问题。<\/strong><\/li><\/ul>\n<p>   林澈要解决的不是“怎样造一条更像祖船的船”，而是“怎样以有限的木材，把粮食安全运过河，并让空船平安返回”。问题定义错了，后面的优化越努力，离目标可能越远。<\/p>\n<ul><li><strong>把假设与事实分开。<\/strong><\/li><\/ul>\n<p>   “船必须窄”“船头必须高”“龙骨必须用整根橡木”都不是自然规律，而是历史条件下形成的假设。它们曾经合理，却不必然永远合理。<\/p>\n<ul><li><strong>找到决定结果的基本机制。<\/strong><\/li><\/ul>\n<p>   浮力、重心、风压、阻力，才是真正决定船能否浮、能否稳、能否前进的因素。形状只是这些机制在特定条件下的表现。<\/p>\n<ul><li><strong>从基本机制重新推导方案，并接受现实检验。<\/strong><\/li><\/ul>\n<p>   双船体不是凭空想象出来的，而是由“浮力需要分布”“重心应当降低”“高处受风会增加倾覆力矩”等基本关系推导出来的。但推导不等于正确，第一次试航的失败说明，基本原理仍需通过实验修正。<\/p>\n<h3>故事中的隐喻对应<\/h3>\n<ul><li><strong>祖船<\/strong>：现成的解决方案、行业最佳实践、成功者的经验。它并非毫无价值，而是把过去的规律与过去的条件压缩在了一起。<\/li><li><strong>高船头<\/strong>：曾经有用、后来变成惯例的设计。雾灯和破冰的需求消失后，它只剩下仪式感与风阻。<\/li><li><strong>狭窄的船身<\/strong>：已经消失的旧约束。八十年前拆掉的水门，仍然通过“规矩”继续限制后来者。<\/li><li><strong>加压舱石、拉长船身<\/strong>：在旧框架内不断打补丁。局部问题得到缓解，整体成本却不断上升。<\/li><li><strong>模仿云港城的长船<\/strong>：类比思维。它在环境稳定时很高效，因为不必重新理解问题；但当条件改变时，别人的答案可能正好包含不适合自己的约束。<\/li><li><strong>航行记录<\/strong>：真实数据。它帮助林澈发现，翻船并不主要发生在人们以为的满载阶段，而发生在空船返航阶段。<\/li><li><strong>浮力、重心、风压与阻力<\/strong>：问题背后的基本事实与因果机制，也就是推导时不能随意违背的“地面”。<\/li><li><strong>双船体<\/strong>：从基本机制重新构建出的新方案。它看起来不像传统答案，却更直接地满足了目标与约束。<\/li><li><strong>第一次试航失败<\/strong>：第一性原理不是万能公式。拆解得再彻底，模型仍可能遗漏变量，必须用实验和反馈校准。<\/li><\/ul>\n<p>需要强调的是，第一性原理并不意味着轻视经验。经验是被压缩过的知识，类比也是人类最省力的学习方式。真正的问题在于：当环境已经改变、成本不断上升、旧办法只能靠打补丁维持时，我们是否还分得清，经验中哪些是规律，哪些只是旧时代留下的形状。<\/p>\n<p>所以，第一性原理的核心不是“凡事从零开始”，而是：<\/p>\n<p><strong>在继承答案之前，先检查答案成立的前提；当前提已经改变时，回到决定结果的基本事实，重新推导。<\/strong><\/p>"}, {"model_id": "№003", "model_name": "熵", "title": "两色沙", "date": "2026-12-14", "summary": "守室人闻溪奉命让静室里的黑白两色沙、香料与冷热铜块保持原样，却发现温度会抹平、香气会扩散、两色沙会混成均匀的灰。老师借此说明：混合后的状态可能性远多于分开的状态，所以系统自发走向更普通、更无序的一边。秩序不是默认状态，维持它必须持续输入能量、付出维护成本。", "html": "<p>山顶有一座观象台，观象台里有一间静室。<\/p>\n<p>静室没有窗，墙壁厚得像城墙。历代守室人都在这里保存三样东西：一只装着黑白两色沙的长盒，一瓶封存的香料，还有两块铜，一块温热，一块冰凉。<\/p>\n<p>年轻的守室人闻溪接手时，老师只交代了一句话：<\/p>\n<p>“让它们保持原样。”<\/p>\n<p>闻溪觉得这并不难。只要封好盒盖，不打开香瓶，不让两块铜相碰，静室里的一切就会永远停在最初的样子。<\/p>\n<p>第一年，她发现温铜和冷铜即使隔着一层木板，温度也慢慢接近了。热的那块不再那么热，冷的那块不再那么冷。没有人动过它们，热量却像水一样，从高处悄悄流向低处，最后把两边抹平。<\/p>\n<p>她把木板换成厚厚的棉毡，又在铜块外面包上兽皮。变化慢了下来，却没有停止。<\/p>\n<p>第二年，香瓶的蜡封裂开一道细缝。闻溪重新封好瓶口时，整个静室已经有了淡淡的香气。她起初以为香气只会停留在瓶口附近，后来却发现，房间的每一个角落都沾上了同样的味道。香料没有增加，房间也没有变大，只是原本挤在一小处的气味，散到了所有能去的地方。<\/p>\n<p>第三年，山下修路，地面整日微微震动。长盒里的黑沙和白沙原本泾渭分明，左边漆黑，右边雪白。几个月后，交界处先出现了一条灰线，接着灰色向两边蔓延。最后，整盒沙都变成了均匀的灰。<\/p>\n<p>闻溪很生气。她认为一定是自己封得不够严，守得不够勤。<\/p>\n<p>老师却问她：“如果把这盒灰沙继续震动一百年，它会自己重新变成左边黑、右边白吗？”<\/p>\n<p>闻溪说：“不会。”<\/p>\n<p>“为什么？沙粒又没有被谁命令过。它们只是被震得来回移动。既然它们能从分开走到混合，为什么不能从混合走回分开？”<\/p>\n<p>闻溪答不上来。<\/p>\n<p>老师取来十颗黑豆和十颗白豆，装进一只小袋，摇了摇，倒在桌上。黑白混在一起。<\/p>\n<p>“你看，”老师说，“混在一起的摆法有很多种，完全分开的摆法却只有极少数。袋子每摇一次，豆子都在许多可能的摆法之间重新选择。它不是被某种力量推向混乱，它只是很难恰好落进那极少数特殊的摆法里。”<\/p>\n<p>他又指着长盒：“这里不是二十颗沙，而是数不清的沙粒。分开的摆法相对于混合的摆法，少得像大海里的一滴水。你等它自己分开，不是等一件被禁止的事，而是等一件可能性小到几乎不会发生的事。”<\/p>\n<p>闻溪仍不甘心。她决定造一台机器，把灰沙重新分开。<\/p>\n<p>她做了细筛、斜槽和一排小刷子，又在屋梁上吊起一块巨石。巨石缓缓下降时，带动齿轮和筛子，把黑沙送回左边，白沙送回右边。三天之后，长盒里重新出现了清晰的黑白边界。<\/p>\n<p>闻溪高兴极了：“你看，秩序回来了。”<\/p>\n<p>老师却让她看别处。<\/p>\n<p>巨石已经落到了地面。齿轮的轴心发热，绳索磨出了毛边，筛子的木框也裂了一道缝。为了把巨石重新吊起来，他们烧了柴，煮了饭，几个工匠吃饱后拉动绞盘，汗水浸湿了衣服。柴变成了灰和烟，食物变成了热量和疲惫，工匠的身体也老了一点点。<\/p>\n<p>老师说：“盒子里的秩序确实回来了。可你有没有算过，为了让这一小盒沙恢复原样，外面有多少东西再也恢复不了原样？”<\/p>\n<p>闻溪沉默了。<\/p>\n<p>她忽然明白，静室从来不是一个孤立的世界。只要她打开门、点起灯、吃下食物、吊起巨石，外面的能量和物质就流了进来。盒子里的沙可以重新分开，香料也可以重新收集，铜块也可以重新加热或冷却；但每一次恢复，都要在别处付出代价，而且付出的代价总是比恢复的秩序更多一点。<\/p>\n<p>老师说：“所以，守室人的工作不是战胜这条规律，而是学会记账。你可以在一个小地方维持秩序，前提是不断从外面输入能量，并把废热和废料排出去。一旦输入停止，温度会抹平，气味会散开，沙会混合，铁会生锈，字迹会褪色。不是因为世界厌恶秩序，而是因为能够维持秩序的特殊状态太少，能够失去秩序的方式太多。”<\/p>\n<p>闻溪问：“那生命呢？人把食物变成身体，把混乱的物质排出去，还能长大、修复伤口。这不是在逆着规律走吗？”<\/p>\n<p>老师摇头：“生命不是逆着规律走。生命更像一台精巧的筛沙机。它从阳光和食物中取得能量，在身体内部维持秩序，同时向外界排出热量和废物。局部可以变得更有序，但把生命和它周围的世界一起算，总账不会减少。”<\/p>\n<p>那天晚上，闻溪在静室的账本上写下最后一行：<\/p>\n<p><strong>秩序不是默认状态，而是需要持续支付成本的状态。<\/strong><\/p>\n<p>老师在旁边添了两个字，告诉她，这本总账的名字叫作<strong>熵<\/strong>；而在一个与外界没有能量和物质交换的孤立系统中，总熵永不减少的规律，就是<strong>熵增原理<\/strong>，也就是热力学第二定律的一种表述。<\/p>\n<hr>\n<h3>概念解释<\/h3>\n<p>熵增原理说的是：<strong>孤立系统的总熵不会减少。<\/strong>它可以保持不变，也可以增加；但不会自发地减少。<\/p>\n<p>这里有三个关键词。<\/p>\n<p>第一，<strong>孤立系统<\/strong>。<\/p>\n<p>如果系统能与外界交换能量或物质，它内部的熵完全可以减少。冰箱内部变冷、生命维持身体结构、工匠把沙重新分开，都是局部熵减少。代价是外界的熵增加得更多。<\/p>\n<p>第二，<strong>总熵<\/strong>。<\/p>\n<p>不能只看盒子里的沙，还要把巨石、柴火、工匠、废热和磨损一起算进去。许多看似“逆转”的过程，只是把代价转移到了账本之外。<\/p>\n<p>第三，<strong>不会自发减少<\/strong>。<\/p>\n<p>这不是说微观粒子被某种力量命令着走向混乱。从统计角度看，熵与一个宏观状态所对应的微观排列数量有关：<\/p>\n<p>\\[<\/p>\n<p>S = k_B \\ln \\Omega<\/p>\n<p>\\]<\/p>\n<p>其中，\\(S\\) 是熵，\\(\\Omega\\) 是与当前宏观状态相容的微观状态数。黑白分开的排列极少，混合的排列极多；系统在随机运动中探索各种可能时，压倒性地更可能停留在排列数更多的宏观状态里。<\/p>\n<p>因此，熵增的本质不是“世界喜欢混乱”，而是：<\/p>\n<p><strong>特殊状态很少，普通状态很多；没有持续的能量输入与废物排出，系统就会从特殊走向普通。<\/strong><\/p>\n<h3>故事中的隐喻对应<\/h3>\n<ul><li><strong>黑白两色沙<\/strong>：一个高度特殊的宏观状态。分开的排列方式极少，混合的排列方式极多。<\/li><li><strong>沙粒被震动<\/strong>：微观粒子的热运动与随机碰撞。没有谁在指挥它们走向混合。<\/li><li><strong>温铜与冷铜温度接近<\/strong>：热量自发从高温流向低温，能量分布变得更均匀。<\/li><li><strong>香气散满房间<\/strong>：气体扩散。分子从集中的区域扩散到整个可用空间。<\/li><li><strong>筛沙机<\/strong>：任何维持局部秩序的系统，如冰箱、生命、工厂、组织和文明基础设施。<\/li><li><strong>下降的巨石、燃烧的柴火、工匠的食物<\/strong>：维持秩序所需的能量输入。秩序不是免费的。<\/li><li><strong>发热的轴心、磨损的绳索、灰烬和汗水<\/strong>：被排到外界的废热与不可逆损耗，也就是外界增加的熵。<\/li><li><strong>静室<\/strong>：看似封闭、实际上不断与外界交换能量和物质的开放系统。真正的孤立系统只是理想化模型。<\/li><li><strong>守室人的账本<\/strong>：熵增原理要求我们把系统边界画完整，不能只看局部收益而忽略外部代价。<\/li><\/ul>\n<h3>三个常见误解<\/h3>\n<ul><li><strong>熵增不等于“一切都会变得一团糟”。<\/strong><\/li><\/ul>\n<p>   熵不是日常语言里的混乱程度。有些过程表面上形成更整齐的结构，例如水结冰、晶体生长，但释放到环境中的热量会使总熵增加。<\/p>\n<ul><li><strong>熵增不禁止局部秩序。<\/strong><\/li><\/ul>\n<p>   地球上的生命之所以能维持复杂结构，是因为地球不断接收来自太阳的低熵能量，并向太空辐射高熵热量。生命是开放系统，不是孤立系统。<\/p>\n<ul><li><strong>把熵增套用到社会、组织和人生时，要分清物理规律与比喻。<\/strong><\/li><\/ul>\n<p>   房间不收拾会变乱、组织不维护会僵化、知识不复习会遗忘，这些现象与熵增有结构上的相似：秩序需要持续维护。但它们不是热力学熵的直接测量，不能把比喻当成物理定律本身。<\/p>\n<p>熵增真正给人的提醒是：<\/p>\n<p><strong>任何秩序都有维护成本。停止输入能量、停止修复、停止排出废物之后，系统不会停在原地，而会滑向可能性更多、也更普通的状态。<\/strong><\/p>"}, {"model_id": "№033", "model_name": "复利", "title": "留种的人", "date": "2026-12-16", "summary": "姐妹俩各继承一百棵果树：姐姐阿麦每年固定买十棵新苗，妹妹阿禾只留种、让园子按比例自己长。前十年差距小得可笑，三十年后阿麦有四百棵，阿禾约有一千七百四十五棵。故事讲清复利的本质：增长成果持续再投入时，时间会把微小差异放大成结构性差距，前提是链条不断、存量不归零。", "html": "<p>河谷里有一对姐妹，姐姐叫阿麦，妹妹叫阿禾。父亲去世时，给她们每人留下一百棵果树。<\/p>\n<p>阿麦勤快而务实。她每年把果子全部摘下来卖掉，再用卖果子的钱和打短工攒下的钱，买十棵新树苗栽进园子。无论园子大小，她每年都稳定地增加十棵。村里人都夸她可靠：十年之后，她将有二百棵树；二十年之后，三百棵；三十年之后，四百棵。每一步都算得清清楚楚。<\/p>\n<p>阿禾的做法却让人看不懂。<\/p>\n<p>她不买树苗，只从每年的果子中留下一部分种子。园艺师告诉她，平均每十棵树留下的种子，第二年能长出一棵新树。也就是说，园子今年有一百棵，明年多十棵；有一百一十棵，再下一年多十一棵。<\/p>\n<p>起初，两姐妹的差距小得可笑。<\/p>\n<p>第一年，阿麦一百一十棵，阿禾也一百一十棵。<\/p>\n<p>第五年，阿麦一百五十棵，阿禾一百六十一棵。村里人说，不过是十一棵树的差别，值得每年少卖那么多果子吗？<\/p>\n<p>第十年，阿麦二百棵，阿禾约二百五十九棵。差距变成了五十九棵。<\/p>\n<p>阿麦有些不服气：“我每年都增加十棵，从未偷懒。她只是把种子留下来，为什么越到后面，增加得越快？”<\/p>\n<p>老园艺师说：“因为你增加的是一个固定数目，她增加的却与她已经拥有的数目成比例。你的新树来自你的劳动，她的新树来自整个园子。园子越大，能为下一年留种的树就越多。”<\/p>\n<p>第二十年，阿麦有三百棵，阿禾却有约六百七十三棵。她每年新增的树，已经接近七十棵。阿麦即使把全部收入都拿来买树苗，也追不上阿禾园子自己长出的部分。<\/p>\n<p>这时村里人改口了，说阿禾有远见，说她早就知道园子会变成森林。<\/p>\n<p>阿禾却摇头：“前十年，它看起来一点也不像森林。它慢得让人怀疑自己是不是做错了。”<\/p>\n<p>第三十年，阿麦有四百棵，阿禾约有一千七百四十五棵。最初的一百棵树并没有消失，它们还在园子里；但园中绝大多数树，都不是父亲留下的，也不是阿禾亲手买来的，而是历年的新树继续留种、再长出的新树。<\/p>\n<p>就在这一年，一场大火烧掉了阿禾一半的园子。<\/p>\n<p>村里人叹息：“三十年的功夫，一夜没了。”<\/p>\n<p>阿禾清点之后却说：“没有全没。还剩约八百七十二棵，比我第二十年时还多。火烧掉的不是三十年，而是大约七年。因为只要园子还在，它仍会按原来的比例生长；要从一半恢复到原来的数目，需要的正是再翻一倍的时间。”<\/p>\n<p>老园艺师听完，脸色却严肃起来。<\/p>\n<p>“但你要记住另一件事。如果火烧掉的不是一半，而是九成，你需要二十多年才能恢复。如果烧得一棵不剩，再好的种子规律也帮不了你。没有树，就没有种子；没有种子，就没有下一年。增长最怕的不是慢，而是中途归零。”<\/p>\n<p>后来，河谷的土地渐渐不够用了。阿禾的树越种越密，阳光和水被分薄，每十棵树再也长不出一棵新树。她不得不修剪、间伐，把一部分果子卖掉，也把种子送给邻村。她这才明白，园子早年的生长规律并不是无条件成立的：土地、水源和照料能力一旦成为上限，增长就会慢下来。<\/p>\n<p>临终前，阿禾把园子的账本交给女儿。账本第一页没有写哪一年赚了多少钱，只写着四句话：<\/p>\n<p><strong>先保住园子。<\/strong><\/p>\n<p><strong>让增长的一部分重新成为种子。<\/strong><\/p>\n<p><strong>给时间留出足够长的路。<\/strong><\/p>\n<p><strong>不要在归零之前，把未来提前摘光。<\/strong><\/p>\n<p>女儿问：“这四句话合起来，叫什么？”<\/p>\n<p>阿禾说：“这叫<strong>复利<\/strong>。”<\/p>\n<hr>\n<h3>概念解释<\/h3>\n<p>复利的本质不是“钱生钱”这么简单，而是一种<strong>增长量与现有存量成比例、并且增长成果被重新投入下一轮增长<\/strong>的过程。<\/p>\n<p>最基本的公式是：<\/p>\n<p>\\[<\/p>\n<p>A = P(1+r)^t<\/p>\n<p>\\]<\/p>\n<p>其中：<\/p>\n<ul><li>\\(P\\) 是初始存量，例如最初的一百棵树；<\/li><li>\\(r\\) 是每一期的增长率，例如每年增长 10%；<\/li><li>\\(t\\) 是期数，例如三十年；<\/li><li>\\(A\\) 是最终存量。<\/li><\/ul>\n<p>如果增长连续发生，公式可以写成：<\/p>\n<p>\\[<\/p>\n<p>A = Pe^{rt}<\/p>\n<p>\\]<\/p>\n<p>复利与简单累加的根本区别在于：<\/p>\n<ul><li><strong>简单累加<\/strong>：每一期增加一个固定数量，例如每年多十棵树；<\/li><li><strong>复利增长<\/strong>：每一期增加的数量取决于当前存量，例如每年增加现有树木的 10%。<\/li><\/ul>\n<p>因此，复利前期往往显得缓慢甚至无聊，因为基数太小；后期却会突然加速，因为新增部分本身也开始产生新增部分。人们容易低估它，是因为人的直觉更擅长理解加法，而不擅长理解乘法。<\/p>\n<p>在年增长率约为 \\(r\\) 时，翻倍所需时间近似为：<\/p>\n<p>\\[<\/p>\n<p>t_{\\text{double}} \\approx \\frac{\\ln 2}{r}<\/p>\n<p>\\]<\/p>\n<p>这也是“72 法则”的来源：年增长 10%，大约 7.2 年翻一倍；年增长 7%，大约 10.3 年翻一倍。<\/p>\n<h3>故事中的隐喻对应<\/h3>\n<ul><li><strong>最初的一百棵树<\/strong>：初始资本。它可以是金钱，也可以是知识、技能、声誉、健康、人脉或组织能力。<\/li><li><strong>每年留下的种子<\/strong>：没有被消费掉、而是被重新投入的收益。复利要求再投入；把每一期成果全部摘光，增长就会退化为简单累加。<\/li><li><strong>每十棵树长出一棵新树<\/strong>：增长率。它决定增长的速度。长期来看，增长率的微小差异会被时间放大成巨大差距。<\/li><li><strong>阿麦每年买十棵树<\/strong>：线性增长。努力稳定、结果可预测，但新增量不随存量扩大。<\/li><li><strong>前十年的缓慢<\/strong>：复利的潜伏期。很多人在这一阶段放弃，因为付出已经发生，显著回报却还没有出现。<\/li><li><strong>第二十年后的加速<\/strong>：基数效应。此时产生增长的不再只是最初的本金，而是历年积累的全部成果。<\/li><li><strong>大火烧掉一半园子<\/strong>：重大回撤。只要没有归零，系统仍可恢复；损失 50% 后，需要增长 100% 才能回到原点。<\/li><li><strong>一棵不剩<\/strong>：吸收态或破产状态。存量归零后，后续增长率再高也没有作用对象，复利链条彻底断裂。<\/li><li><strong>土地和水源不足<\/strong>：承载上限。现实中的复利不会无限持续，资源、市场规模、身体条件和组织能力都会使增长率下降。<\/li><li><strong>修剪和间伐<\/strong>：主动控制规模与风险。成熟阶段的目标不再只是更快增长，还包括维持系统长期存活。<\/li><\/ul>\n<h3>三个容易被忽略的细节<\/h3>\n<ul><li><strong>复利可以反向运行。<\/strong><\/li><\/ul>\n<p>   债务、拖延、成瘾、声誉损害和健康损耗，也可能呈现类似结构：问题越大，每一期新增的问题越多。复利并不天然站在人这一边，它只放大已经存在的方向。<\/p>\n<ul><li><strong>平均增长率不等于实际增长。<\/strong><\/li><\/ul>\n<p>   先增长 50%，再下降 50%，结果不是回到原点，而是只剩原来的 75%。因为下降的基数已经变大。波动本身会侵蚀长期增长，这叫波动损耗。<\/p>\n<ul><li><strong>生存优先于速度。<\/strong><\/li><\/ul>\n<p>   更高的增长率如果伴随更高的归零概率，长期结果可能反而更差。复利真正需要的不是某一期特别耀眼，而是许多期连续不中断。<\/p>\n<p>所以，复利的核心不是一句“时间会奖励耐心”，而是一个更冷峻的判断：<\/p>\n<p><strong>只要存量没有归零，增长成果持续再投入，增长率能够长期维持，时间就会把微小差异放大成结构性差距。反过来，一旦链条中断，后面的时间再长，也无法弥补已经消失的基数。<\/strong><\/p>"}, {"model_id": "№034", "model_name": "激励", "title": "磨坊的秤", "date": "2026-12-17", "summary": "磨坊管事阿衡按面粉袋数发工钱，工人们便交出潮湿粗糙的面粉；改按细度发奖金，又出现应付抽查、产量腰斩与贿赂检查员。老磨工点破：秤量得到的地方有人守，秤量不到的地方没人守。故事提醒：评价人的行为之前，先检查规则奖励了什么、惩罚了什么、又忽略了什么。", "html": "<p>河谷里有一座水磨坊，归全村人共同所有。<\/p>\n<p>年轻的管事阿衡接手时，磨坊生意不好。面粉磨得慢，损耗大，工具还经常损坏。阿衡认定，问题出在工人不够勤快。他决定立一条简单明了的规矩：<\/p>\n<p><strong>谁磨出的面粉多，谁的工钱就多。<\/strong><\/p>\n<p>规矩实行后，效果立竿见影。第一个月，面粉的袋数增加了三成。阿衡很高兴，把账本拿给老磨工看：“你瞧，人不是不能干活，只是以前没有被逼出来。”<\/p>\n<p>老磨工没有说话，只抓起一把面粉，在指间捻了捻。<\/p>\n<p>面粉是潮的。<\/p>\n<p>工人们为了让每袋面粉更重，不再把麦子充分晾干；为了磨得更快，他们把磨盘调得更松，面粉粗得像沙；为了凑足袋数，他们连麸皮也多留了几分。账本上的产量上升了，买面粉的人却越来越少。有人说，用这种面粉蒸出的馒头，硬得能砸钉子。<\/p>\n<p>阿衡这才发现，他奖励的不是“好面粉”，而是“看起来很多的面粉”。<\/p>\n<p>他立刻改了规矩：不再按袋数付钱，改按面粉的细度发奖金。每天由检查员抽查，谁的面粉最细，谁就多得一份钱。<\/p>\n<p>这一次，面粉确实变细了。<\/p>\n<p>但新的问题随之而来。工人们把最好的面粉留到抽查时才拿出来；为了磨得更细，他们一遍又一遍地过筛，产量跌了一半；遇到稍微潮湿的麦子，他们干脆拒绝加工，免得拖累自己的抽查成绩。穷人家的麦子成色差些，常常被挡在门外。还有人悄悄给检查员送酒，希望他抽查时手下留情。<\/p>\n<p>阿衡气得拍桌子：“我奖励产量，你们就牺牲质量；我奖励质量，你们就牺牲产量。你们到底想怎样？”<\/p>\n<p>老磨工说：“我们想的和你想的未必不同。只是你把秤放在哪里，我们就往哪里使劲。秤量得到的地方有人守，秤量不到的地方，就没人守了。”<\/p>\n<p>阿衡不服气。他觉得至少工具损坏这件事，可以用惩罚解决。于是他宣布：谁弄坏工具，谁就扣工钱；谁的班次里出了事故，整个班组一起受罚。<\/p>\n<p>宣布之后，磨坊表面上立刻变得“安全”了。整整两个月，没有人报告工具损坏，也没有人报告受伤。<\/p>\n<p>直到有一天，水轮的木轴在运转中断裂，飞溅的木片划伤了两名工人。事后检查才发现，木轴上的裂纹已经存在很久。值班工人早就看见了，却不敢报告，因为一旦报告，就会被认定为“在他的班次里损坏”，要扣掉半个月工钱。另一个工人手上被磨盘擦伤，也一直藏着伤口，怕连累同组的人受罚。<\/p>\n<p>阿衡坐在断裂的木轴旁，第一次没有骂人。<\/p>\n<p>他问老磨工：“难道他们天生就喜欢弄虚作假吗？”<\/p>\n<p>老磨工摇头：“你刚来时，工人们会主动报告裂纹，也会提醒新来的学徒小心磨盘。后来你定的每一条规矩，都在告诉他们：说真话要付代价，藏问题反而安全。时间久了，老实人要么学会沉默，要么离开磨坊。留下来的，自然是更会应付规矩的人。”<\/p>\n<p>阿衡沉默了很久。他开始重新设计规矩，但这一次，他先问自己几个问题：<\/p>\n<p>我真正想要的是什么？<\/p>\n<p>是袋数，还是顾客愿意回来买的面粉？<\/p>\n<p>谁在做决定，谁在承担后果？<\/p>\n<p>如果工人为了赶产量牺牲质量，损失最后落到谁头上？<\/p>\n<p>哪些事情容易测量，哪些事情重要却难以测量？<\/p>\n<p>如果有人想钻空子，最便宜的钻法是什么？<\/p>\n<p>新规矩不再只盯着一个数字。<\/p>\n<p>工人们先领一份足够生活的固定工钱，不必为了当天的饭钱冒险。然后，磨坊每季结算一次：扣除退货、维修和事故损失之后，剩下的收益由全体工人分享。这样，潮面粉虽然能让袋数变多，却会带来退货，最终减少所有人的收入；及时维修虽然暂时停工，却能避免更大的损失。<\/p>\n<p>报告隐患不再受罚，反而有小额奖励，但必须经另一组工人核实，防止有人编造问题骗奖。抽查不再由固定检查员负责，而是由顾客和工人轮流随机抽取样品。班组人数被拆小，使每个人的贡献更容易被同伴看见，减少有人搭便车。阿衡还留出一笔维修基金，规定任何人发现裂纹都可以先停机，不必等他批准。<\/p>\n<p>新规矩并不完美。收益共享之后，确实有人开始偷懒；报告奖励实行后，也有人把无关紧要的小毛病报得煞有介事。阿衡不得不继续调整：偷懒的人会被同组工人指出，虚报的人会失去下一次奖励资格。规矩没有一劳永逸，只是每一次调整时，他都先看人会怎样回应，而不是先假设人应该怎样回应。<\/p>\n<p>一年后，磨坊的产量没有回到按袋付钱时的最高点，面粉质量也不是抽查奖金时期最细的。但退货少了，事故少了，顾客慢慢回来了。工人们仍然会为自己打算，仍然不喜欢吃亏，仍然会在规矩的缝隙里寻找对自己有利的走法。不同的是，这一次，他们为自己打算的方向，和磨坊长期变好的方向大体一致。<\/p>\n<p>阿衡在账本最后一页写道：<\/p>\n<p><strong>不要只问人为什么这样做。先问：他这样做，能得到什么；他不这样做，又会失去什么。<\/strong><\/p>\n<p>老磨工在旁边补了一句：<\/p>\n<p>“这就是<strong>激励<\/strong>。它不是一句口号，也不是把人当好人或坏人，而是摆在每个人面前的那杆秤：奖励什么，惩罚什么，忽略什么，人就会朝什么方向走。”<\/p>\n<hr>\n<h3>概念解释<\/h3>\n<p>激励，是指行为主体在做出选择时所面对的收益、成本、奖惩与约束结构。它回答的问题不是“这个人品德如何”，而是：<\/p>\n<p><strong>在现有规则下，他采取某种行动，会得到什么、失去什么；采取另一种行动，又会得到什么、失去什么。<\/strong><\/p>\n<p>激励不只包括金钱。工资、奖金和罚款是激励；晋升、声誉、羞耻、归属感、身份认同、避免麻烦、获得自由时间，也都是激励。甚至“说真话会被扣钱、藏问题反而安全”这种隐含规则，同样是激励，而且往往比写在墙上的口号更有效。<\/p>\n<p>理解激励，至少要看五件事：<\/p>\n<ul><li><strong>奖励的是结果，还是结果的替代指标？<\/strong><\/li><\/ul>\n<p>   阿衡想要的是顾客满意的面粉，却奖励了袋数。袋数只是替代指标。一旦指标成为奖惩依据，人们就会优化指标本身，哪怕牺牲真正的目标。这就是古德哈特定律所说的：当一个指标成为目标，它就不再是一个好指标。<\/p>\n<ul><li><strong>决策者是否承担后果？<\/strong><\/li><\/ul>\n<p>   如果工人因赶产量得到奖金，而退货损失由磨坊承担，他就会倾向于赶产量。只有当收益与代价落到同一批人身上时，行为才更容易与长期目标一致。<\/p>\n<ul><li><strong>未被测量的部分会发生什么？<\/strong><\/li><\/ul>\n<p>   质量、诚实、安全、维护、长期信誉，往往比产量更难测量。只奖励容易测量的部分，就会挤压难以测量的部分。这叫多任务激励问题：人会把努力转移到被计价的任务上。<\/p>\n<ul><li><strong>规则会筛选什么样的人？<\/strong><\/li><\/ul>\n<p>   惩罚报告隐患的规则，不只改变现有工人的行为，还会赶走愿意说真话的人，留下更擅长隐藏问题的人。长期来看，制度塑造的不只是行为，还有人群构成。<\/p>\n<ul><li><strong>时间尺度有多长？<\/strong><\/li><\/ul>\n<p>   按天结算会鼓励短期冲刺，按季或按年结算则更容易考虑退货、维修和信誉。许多短视行为并不是因为人看不见未来，而是因为规则只为眼前的结果付钱。<\/p>\n<h3>故事中的隐喻对应<\/h3>\n<ul><li><strong>按袋数付工钱<\/strong>：奖励替代指标。产量数字上升，真实价值却下降。<\/li><li><strong>潮面粉和粗面粉<\/strong>：钻空子的最便宜路径。人们通常不会正面违抗规则，而是沿着规则允许的方向优化自己。<\/li><li><strong>按细度发奖金<\/strong>：单一指标的反面。质量被过度奖励后，产量、公平和效率被牺牲。<\/li><li><strong>给检查员送酒<\/strong>：监督者自身的激励问题。只要检查者能从放行中获益，监督就可能被收买。<\/li><li><strong>损坏工具扣钱<\/strong>：惩罚坏消息。表面上事故减少，实际上只是报告减少，风险被藏得更深。<\/li><li><strong>老实人离开<\/strong>：选择效应。坏规则不仅诱发坏行为，还会改变留下的人。<\/li><li><strong>固定工钱加收益共享<\/strong>：让个人收益与整体长期结果绑定，减少只顾局部指标的动机。<\/li><li><strong>报告隐患有奖且需核实<\/strong>：奖励早期暴露问题，同时防止虚报。好的规则既要鼓励真话，也要让假话不划算。<\/li><li><strong>随机抽查与轮换检查<\/strong>：降低操纵监督的收益，提高钻空子的成本。<\/li><li><strong>小班组<\/strong>：缓解搭便车。团队奖励若无法识别个人贡献，就会稀释努力的回报。<\/li><li><strong>磨坊的秤<\/strong>：激励结构本身。它不直接命令人，却持续告诉人什么值得做、什么不值得做。<\/li><\/ul>\n<h3>三个边界<\/h3>\n<ul><li><strong>激励不是万能解释。<\/strong><\/li><\/ul>\n<p>   人还会受习惯、情感、道德、身份、能力和信息限制影响。知道激励结构，不等于能完全预测一个人。<\/p>\n<ul><li><strong>外部奖励可能挤压内在动机。<\/strong><\/li><\/ul>\n<p>   如果一个人原本因为热爱、责任感或专业尊严而做事，过度金钱化、控制化的奖励，有时反而会削弱这种动机。设计激励时，不能只加码，还要看它传递了什么信号。<\/p>\n<ul><li><strong>好激励不等于完美规则。<\/strong><\/li><\/ul>\n<p>   任何规则都可能被钻空子。现实中的目标不是消灭自利，而是让自利行为在多数情况下与整体目标同向，并让钻空子的成本高于收益。<\/p>\n<p>激励真正给人的提醒是：<\/p>\n<p><strong>当一种行为反复出现时，先不要急着评价人。先检查规则：它奖励了什么，惩罚了什么，又忽略了什么。很多看似是人的问题，追溯到底，都是秤放错了地方。<\/strong><\/p>"}]};
+const storyIds = new Set(DATA.stories.map(s=>s.model_id));
+function go(v){ location.hash = v==='home' ? '' : v; render(); }
+function render(){
+  const v = (location.hash||'').replace('#','') || 'home';
+  document.querySelectorAll('.view').forEach(el=>el.classList.toggle('on', el.id==='view-'+v));
+  document.querySelectorAll('#dock button').forEach(b=>b.classList.toggle('on', b.dataset.v===v));
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', render);
+// Tree
+const treeBox = document.getElementById('treeBox');
+DATA.knowledge.trunks.forEach((t,ti)=>{
+  const d=document.createElement('div'); d.className='trunk';
+  d.innerHTML = `<button aria-expanded="false"><b>${t.name}</b><span>${t.models.length} 个知识点 ▾</span></button><div class="nodes"></div>`;
+  const nodes=d.querySelector('.nodes');
+  t.models.forEach(m=>{
+    const n=document.createElement('div'); n.className='node';
+    n.dataset.text=(m.id+m.name+(m.one_liner||'')).toLowerCase();
+    n.innerHTML=`<div class="nm"><i>${m.id}</i>${m.name}${storyIds.has(m.id)?'<span class="badge">有故事</span>':''}</div><div class="def">${m.one_liner||''}${storyIds.has(m.id)?' <a href="#stories">→ 读小故事</a>':''}</div>`;
+    n.onclick=()=>n.classList.toggle('open');
+    nodes.appendChild(n);
+  });
+  d.querySelector('button').onclick=e=>{const open=d.classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',open);};
+  treeBox.appendChild(d);
+});
+let deb;
+document.getElementById('treeSearch').addEventListener('input',e=>{
+  clearTimeout(deb); deb=setTimeout(()=>{
+    const q=e.target.value.trim().toLowerCase();
+    document.querySelectorAll('.trunk').forEach(t=>{
+      let any=false;
+      t.querySelectorAll('.node').forEach(n=>{const hit=!q||n.dataset.text.includes(q);n.classList.toggle('hide',!hit);if(hit)any=true;});
+      t.classList.toggle('hide',!any);
+      if(q&&any)t.classList.add('open');
+    });
+  },200);
+});
+// Stories
+const storyBox=document.getElementById('storyBox');
+DATA.stories.forEach(s=>{
+  const d=document.createElement('article'); d.className='story';
+  d.innerHTML=`<h3>《${s.title}》</h3><div class="meta">${s.model_id} ${s.model_name} · ${s.date}</div><p class="sum">${s.summary}</p><button class="toggle">展开故事</button><div class="full">${s.html}</div>`;
+  const btn=d.querySelector('.toggle');
+  btn.onclick=()=>{const open=d.classList.toggle('open');btn.textContent=open?'收起故事':'展开故事';};
+  storyBox.appendChild(d);
+});
+const pending=[];
+DATA.knowledge.trunks.forEach(t=>{
+  const names=t.models.filter(m=>!storyIds.has(m.id)).map(m=>m.name);
+  if(names.length)pending.push(`<b>${t.name}</b>：${names.join('、')}`);
+});
+document.getElementById('pendingBox').innerHTML=pending.join('<br>');
+render();
+</script>
+</body>
+</html>
